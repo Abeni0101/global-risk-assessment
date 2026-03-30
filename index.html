@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCCI | Global Crisis & Conflict Intelligence</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="intelligence-theme">
+
+    <header class="top-bar">
+        <div class="brand">
+            <span class="logo-icon"><i data-lucide="globe" class="brand-icon"></i></span>
+            <h1>GCCI <span class="sub-text">// INTEL_DASHBOARD_v5.0</span></h1>
+        </div>
+        
+        <div class="global-metrics">
+            <div class="metric-item" id="global-risk-meter">
+                <label>GLOBAL RISK INDEX</label>
+                <div class="value-wrapper">
+                    <span class="value" id="gri-value">--</span>
+                    <span class="status-tag" id="gri-status">INITIALIZING</span>
+                </div>
+            </div>
+            <div class="metric-trend" id="risk-trend-container">
+                <label>TREND (7D)</label>
+                <div id="sparkline-wrapper"></div>
+            </div>
+            <div class="live-indicator">
+                <span class="pulse-dot"></span>
+                <span class="status-text">LIVE FEED ACTIVE</span>
+            </div>
+        </div>
+
+        <div class="system-controls">
+            <div class="system-time" id="clock">00:00:00 UTC</div>
+            <button class="btn-icon mobile-menu-toggle" id="mobile-toggle"><i data-lucide="menu"></i></button>
+        </div>
+    </header>
+
+    <main class="dashboard-container" id="main-layout">
+        <aside class="panel left-panel">
+            <div class="panel-header">
+                <i data-lucide="activity"></i>
+                <h2>EVENT_FEED</h2>
+            </div>
+            <div class="search-container">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="event-search" placeholder="Search intel feeds...">
+            </div>
+            <div class="feed-container" id="event-feed">
+                </div>
+        </aside>
+
+        <section class="panel center-panel">
+            <div class="map-wrapper">
+                <div id="map"></div>
+                <div class="map-overlay-controls">
+                    <div class="layer-toggle-group">
+                        <button class="layer-btn active" data-layer="conflict">
+                            <span class="dot-indicator conflict"></span> CONFLICT
+                        </button>
+                        <button class="layer-btn active" data-layer="natural">
+                            <span class="dot-indicator natural"></span> NATURAL
+                        </button>
+                        <button class="layer-btn active" data-layer="humanitarian">
+                            <span class="dot-indicator humanitarian"></span> HUMANITARIAN
+                        </button>
+                    </div>
+                </div>
+                <div class="crosshair crosshair-v"></div>
+                <div class="crosshair crosshair-h"></div>
+            </div>
+        </section>
+
+        <aside class="panel right-panel">
+            <div class="panel-header">
+                <i data-lucide="shield-alert"></i>
+                <h2>INTELLIGENCE_DETAIL</h2>
+            </div>
+            <div id="detail-panel" class="detail-content empty-state">
+                <p class="blinking-cursor">SELECT EVENT FROM MAP OR FEED FOR ANALYSIS_</p>
+            </div>
+            <div class="stats-mini-charts" id="distribution-chart">
+                </div>
+        </aside>
+
+        <footer class="bottom-panel">
+            <div class="timeline-controls">
+                <div class="time-presets">
+                    <button data-range="24h">24H</button>
+                    <button data-range="7d" class="active">7 DAYS</button>
+                    <button data-range="30d">30 DAYS</button>
+                </div>
+                <div class="timeline-slider-wrapper">
+                    <div class="slider-track-bg"></div>
+                    <input type="range" id="timeline-slider" min="0" max="100" value="100">
+                    <div class="timeline-labels">
+                        <span id="timeline-start">--</span>
+                        <span id="timeline-current">REAL-TIME</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
